@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random</title>
+</head>
+<body>
+	<input type="number" class="inp" placeholder="число символов">
+	<button class="btn">Генератор</button>
+	<input type="text" class="resylt" placeholder="результат">
+	<div class="VV">Б</div>
+	<div class="VVV">&</div>
+	<div class="VVVV">1</div>
+	<div class="VVVVV">м</div>
+	<input type="checkbox" class="Registr" placeholder="БОЛЬШИЕ БУКВЫ">
+	<input type="checkbox" class="Simvol" placeholder="&%#*(@#*)">
+	<input type="checkbox" class="RegistrOne" placeholder="12385914"> 
+	<input type="checkbox" class="numbers" placeholder="маленькие буквы">
+	<style>
+		body {
+            background-image: url(giphy.gif);
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center center;
+            height: 100vh;
+            margin: 0;
+        }
+
+
+
+		.resylt {
+			position: absolute;
+			left: 44.5%;
+			top: 40%;
+			width: 200px;
+			color: white;
+		}
+
+
+		.VV {
+			position: absolute;
+			left: 43.9%;
+			top: 55%;
+			width: 200px;
+			color: white;
+		}
+
+		
+		.VVV {
+			position: absolute;
+			left: 46.9%;
+			top: 55%;
+			width: 200px;
+			color: white;
+		}
+
+		
+		.VVVV {
+			position: absolute;
+			left: 53.9%;
+			top: 55%;
+			width: 200px;
+			color: white;
+		}
+
+		
+		.VVVVV {
+			position: absolute;
+			left: 51%;
+			top: 55%;
+			width: 200px;
+			color: white;
+		}
+
+
+
+		.Registr {
+			position: absolute;
+			left: 42%;
+			top: 50%;
+			width: 100px;
+			height: 3vh;
+		}
+
+
+		.Simvol {
+			position: absolute;
+			left: 45%;
+			top: 50%;
+			width: 100px;
+			height: 3vh;
+		}
+
+
+		.RegistrOne {
+			position: absolute;
+			left: 49%;
+			top: 50%;
+			width: 100px;
+			height: 3vh;
+		}
+
+		.numbers {
+			position: absolute;
+			left: 52%;
+			top: 50%;
+			width: 100px;
+			height: 3vh;
+		}
+
+
+		.inp {
+			position: absolute;
+			left: 45%;
+			top: 30%;
+		}
+
+
+
+		.btn {
+			width: 200px;
+			height: 5vh;
+			background: none;
+			color: whitesmoke;
+			border-radius: 5%;
+			border: 2px solid white;
+            position: absolute;
+			left: 45%;
+			top: 60%;
+		}
+	</style>
+<script>
+
+let Registr = document.querySelector(".Registr")
+let Simvol = document.querySelector(".Simvol")
+let RegistrOne = document.querySelector(".RegistrOne")
+let number = document.querySelector(".numbers")
+let btn = document.querySelector(".btn")
+let inp = document.querySelector(".inp")
+let resylt = document.querySelector(".resylt")
+const symbols = ['!', '@', '#', '$', '%', '^', '&', '*', '(', ')', '-', '_', '+', '=', '{', '}', '[', ']', '|', '\\', ':', ';', '"', "'", '<', '>', ',', '.', '?', '/', '~', '`'];
+const uppercaseLetters = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'];
+const lowercaseLetters = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z'];
+const numbers = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+
+
+
+function generadePassword() {
+
+    let Reus = uppercaseLetters.concat(symbols);
+	let ReusOne = Reus.concat(lowercaseLetters);
+	let ReusOneBig = ReusOne.concat(numbers);
+
+
+
+
+	//БОЛЬШИЕ
+
+
+
+	
+	if (Registr.checked == true && Simvol.checked == false && RegistrOne.checked == false && number.checked == false) {
+	let x = Number(inp.value)
+     for (let i = 0; i < x; i++) {
+	let g = Math.floor(Math.random() * uppercaseLetters.length)
+	resylt.value += uppercaseLetters[g]
+	console.log(12)
+}
+
+	}
+
+
+
+//КОНЕЦ
+
+
+       else if (Registr.checked == true && Simvol.checked == true && RegistrOne.checked == false && number.checked == false) {
+		let x = Number(inp.value)
+
+ for (let i = 0; i < x; i++) {
+	resylt.value += Reus[Math.floor(Math.random() * Reus.length)];
+	console.log(14)
+	console.log(Reus)
+	}
+}
+
+
+
+
+
+
+else if (Registr.checked == true && Simvol.checked == true && RegistrOne.checked == true && number.checked == false) {
+	let x = Number(inp.value)
+
+ for (let i = 0; i < x; i++) {
+	resylt.value += ReusOne[Math.floor(Math.random() * ReusOne.length)];
+	console.log(15)
+	console.log(ReusOne)
+	}
+}
+
+
+
+else if (Registr.checked == true && Simvol.checked == true && RegistrOne.checked == true && number.checked == true) {
+	let x = Number(inp.value)
+
+ for (let i = 0; i < x; i++) {
+	resylt.value += ReusOneBig[Math.floor(Math.random() * ReusOneBig.length)];
+	console.log(15)
+	console.log(ReusOneBig)
+	}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		if (Simvol.checked == true && Registr.checked == false && RegistrOne.checked == false && number.checked == false) {
+			let x = Number(inp.value)
+     for (let i = 0; i < x; i++) {
+	let g = Math.floor(Math.random() * symbols.length)
+	resylt.value += symbols[g]
+}
+	}
+
+
+			if (RegistrOne.checked == true && Registr.checked == false && Simvol.checked == false && number.checked == false) {
+				let x = Number(inp.value)
+     for (let i = 0; i < x; i++) {
+	let g = Math.floor(Math.random() * lowercaseLetters.length)
+	resylt.value += lowercaseLetters[g]
+}
+	}
+
+			if (number.checked == true && Registr.checked == false && Simvol.checked == false && RegistrOne.checked == false) {
+				let x = Number(inp.value)
+     for (let i = 0; i < x; i++) {
+	let g = Math.floor(Math.random() * numbers.length)
+	resylt.value += numbers[g]
+}
+	}
+
+
+
+
+
+
+
+}
+
+
+btn.addEventListener("click" , generadePassword)
+
+
+
+
+</script>
+</body>
+</html>
